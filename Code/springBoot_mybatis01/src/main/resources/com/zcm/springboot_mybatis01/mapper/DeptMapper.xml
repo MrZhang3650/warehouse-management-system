@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+            "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--namespace 名称空间，指定对哪个接口进行映射-->
+<mapper namespace="com.zcm.springboot_mybatis01.mapper.DeptMapper">
+    <!--
+        select 表示执行查询sql
+            id 唯一； 必须与接口中方法名称一致。
+            resultType 表示执行查询SQL封装的实体类对象。如果放回集合，只需要指定集合中元素的
+            类型即可。
+            标签体中存放要执行的select语句
+    -->
+    <!--查询所有用户-->
+   <select id="findAllDept" resultType="dept">
+       select * from dept
+   </select>
+    <!--根据id查询用户-->
+    <select id="findByDeptId" resultType="dept">
+        select * from dept where id = #{id}
+    </select>
+    <!--根据name删除用户-->
+    <delete id="deleteDept" parameterType="String">
+        delete from dept where name=#{name}
+    </delete>
+    <!--添加用户-->
+    <insert id="addDept" parameterType="dept">
+        insert into dept values (null,#{name},#{location})
+    </insert>
+    <!--修改用户-->
+    <update id="updateDept" parameterType="dept">
+        update dept set name=#{name},location=#{location} where id=#{id}
+    </update>
+</mapper>

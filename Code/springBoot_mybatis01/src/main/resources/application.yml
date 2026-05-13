@@ -1,0 +1,38 @@
+server:
+  port: 8080
+#数据库
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/springboot_mybatis
+    username: root
+    password: root
+  #普通浏览器只能get和post请求，
+  #所以如果需要其他的请求方式，需要这个，然后隐藏起来
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+  devtools:
+    restart:
+      enabled: true #开启热部署
+      additional-paths: src/main/java #重启目录
+      exclude: templates/**
+  freemarker:
+    cache: false #关闭模板缓存，方便测试
+#  thymeleaf:
+#    cache: false #关闭模板缓存，方便测试
+#mybatis
+mybatis:
+  type-aliases-package: com.zcm.springboot_mybatis01.domain #pojo扫描别名包
+  #映射文件目录
+  mapper-locations: classpath:com/zcm/springboot_mybatis01/mapper/*Mapper.xml
+  #配置日志
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+  packages-to-scan: com.zcm.springboot_mybatis01.controller #扫描的controller包
